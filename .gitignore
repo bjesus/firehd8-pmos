@@ -1,0 +1,25 @@
+# working notes, device dumps, local helper scripts and legacy material are kept out of the repo
+private/
+.work/
+# separate git repositories / third-party trees
+libreecho-kernel/
+wifi-consys/
+kbuild/
+tc/
+amonet-dir/
+brick-dir/
+# downloads and build products
+*.zip
+*.img
+*.img.gz
+*.apk
+*.ko
+*.o
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+*.log
+__pycache__/
+# never
+device-password.txt
