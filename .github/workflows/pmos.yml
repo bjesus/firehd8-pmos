@@ -131,6 +131,15 @@ jobs:
             echo "APK_SIGNING_KEY not set: packages get a throw-away key"
           fi
 
+      - name: Drop cached distfiles whose checksum no longer matches the APKBUILDs
+        run: |
+          # a re-created kernel tag keeps its file name; abuild would reuse the stale download
+          for f in "$WORK"/cache_distfiles/*.tar.gz; do
+            [ -e "$f" ] || continue
+            sum=$(sha512sum "$f" | cut -d' ' -f1)
+            grep -rq "$sum" pmaports/ || { echo "stale: $(basename "$f")"; rm -f "$f"; }
+          done
+
       - name: Build packages
         run: |
           python3 "$GITHUB_WORKSPACE/tools/pmb" --details-to-stdout build --arch aarch64 linux-amazon-douglas
