@@ -1,0 +1,57 @@
+name: Sync pmaports fork
+
+# Rebuilds the "amazon-douglas" branch of github.com/bjesus/pmaports as
+# upstream pmaports + this repository's pmaports/ overlay, so that
+#   git clone -b amazon-douglas https://github.com/bjesus/pmaports
+#   pmbootstrap config aports $PWD/pmaports
+# gives a tree pmbootstrap can use directly.
+
+on:
+  push:
+    branches: [main]
+    paths: ["pmaports/**", ".github/workflows/sync-pmaports.yml"]
+  schedule:
+    - cron: "41 4 * * 1"   # weekly: follow upstream
+  workflow_dispatch:
+
+env:
+  FORK: bjesus/pmaports
+  BRANCH: amazon-douglas
+  PMAPORTS_COMMIT: 917fefaba5d2e221473acd96875b0bef8ed43973   # known-good upstream base; scheduled runs use master
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: port
+
+      - name: Clone upstream pmaports
+        run: |
+          git clone https://gitlab.postmarketos.org/postmarketOS/pmaports.git pmaports
+          cd pmaports
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            git checkout "$PMAPORTS_COMMIT" || echo "pin not found, using master"
+          fi
+          git checkout -B "$BRANCH"
+
+      - name: Apply overlay
+        run: |
+          cd pmaports
+          # upstream keeps the old downstream-kernel port under device/archived
+          rm -rf device/archived/device-amazon-douglas device/archived/linux-amazon-douglas
+          cp -r ../port/pmaports/. .
+          git config user.name "pmaports-sync"
+          git config user.email "pmaports-sync@users.noreply.github.com"
+          git add -A
+          git commit -m "Amazon Fire HD 8 (2017, douglas) overlay from bjesus/firehd8-pmos@${{ github.sha }}" || echo "nothing to commit"
+          git log --oneline -3
+
+      - name: Push to fork
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: |
+          cd pmaports
+          if [ -z "$PUSH_TOKEN" ]; then echo "PUSH_TOKEN secret not set: skipping push"; exit 0; fi
+          git push --force "https://x-access-token:${PUSH_TOKEN}@github.com/${FORK}.git" "$BRANCH"
