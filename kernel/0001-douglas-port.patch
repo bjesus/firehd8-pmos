@@ -1,4 +1,4 @@
-From 72b64b372290fb900ab23d3c913d2df637efe66e Mon Sep 17 00:00:00 2001
+From 7bcc702a7f517a16416da331eacb9761acd89f8a Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sat, 21 Nov 2026 22:18:42 +0100
 Subject: [PATCH 01/14] arm64: mt8163-douglas: mainline port of the Amazon Fire
@@ -3282,7 +3282,7 @@ index 000000000..977ccb45d
 2.56.1
 
 
-From f87e11cdb07975c444e3a6b9f9766646b5a9df02 Mon Sep 17 00:00:00 2001
+From 6d07ea43cd6a4e95039e6adf7c6cec4d94ec9e66 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sat, 21 Nov 2026 23:58:04 +0100
 Subject: [PATCH 02/14] mt8163-douglas: suspend fixes, thermal calibration,
@@ -3339,7 +3339,7 @@ index 250ce2dcd..417d8e192 100644
 2.56.1
 
 
-From a9c6ba50812ec9bc8921372222477b465d52ea79 Mon Sep 17 00:00:00 2001
+From 5e34f1dc373764d9d8fcaa4cf8722daf706730a2 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sun, 22 Nov 2026 00:26:55 +0100
 Subject: [PATCH 03/14] mt8163-connectivity: register the BlueZ HCI bridge only
@@ -3457,7 +3457,7 @@ index 36d6a13eb..ab3d69021 100644
 2.56.1
 
 
-From ae0f89a7c9cf05294039ac46e5d14fb54bee0726 Mon Sep 17 00:00:00 2001
+From 865cb6b83f81a971e26eb4799ae582687bff156e Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sun, 22 Nov 2026 00:30:50 +0100
 Subject: [PATCH 04/14] drm/mediatek: douglas: keep DSI powered across the
@@ -3527,7 +3527,7 @@ index 6c4fe4ac8..e052dea64 100644
 2.56.1
 
 
-From 46f1564db6cec4f7d110eaea24b8043a8d7e53ce Mon Sep 17 00:00:00 2001
+From cd8e655438e854243a23e659bf646d12e4284c83 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sun, 22 Nov 2026 12:47:56 +0100
 Subject: [PATCH 05/14] arm64: dts: mt8163-douglas: enable the PMIC long-press
@@ -3560,7 +3560,7 @@ index 4cd041f55..08d6b0184 100644
 2.56.1
 
 
-From 251f76ac0a9e6926938368b372c1e6d6c740c484 Mon Sep 17 00:00:00 2001
+From 38e643ee017bf813b14df77d2e1fabda08731658 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Wed, 25 Nov 2026 23:28:54 +0100
 Subject: [PATCH 06/14] arm64: douglas: take the initrd location from the
@@ -3651,7 +3651,7 @@ index a690aef3c..c77479cee 100644
 2.56.1
 
 
-From a2c492a1fbbe0c105173563f9b885898e2b3cb22 Mon Sep 17 00:00:00 2001
+From 529f6da12c88dc02b5d78b8e4b169852f7f4fbbc Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Wed, 25 Nov 2026 23:42:20 +0100
 Subject: [PATCH 07/14] douglas: bring the board drivers in-tree; sensors in
@@ -5259,7 +5259,7 @@ index 000000000..3e361f723
 2.56.1
 
 
-From 90415b277426054e50f47f9d334c991e38965d12 Mon Sep 17 00:00:00 2001
+From 71ec99b6974531e59339e122f7cd58c2d7ce7619 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 09:33:45 +0100
 Subject: [PATCH 08/14] douglas: quiet boot, pass pmos_* tokens from the LK
@@ -5356,7 +5356,7 @@ index c77479cee..255b46365 100644
 2.56.1
 
 
-From dd5a11db1aa163fb0e8936432e0b0a147c405b14 Mon Sep 17 00:00:00 2001
+From 4fc6432372bf498c3435f808feb380103496acfb Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 11:03:27 +0100
 Subject: [PATCH 09/14] mt8163-connectivity: demote the ECHO_* bring-up prints
@@ -6177,7 +6177,7 @@ index b96dd0120..f3d90f68d 100644
 2.56.1
 
 
-From 90973a47a6784f76d45d99df9ea5f1eba0a7d2bc Mon Sep 17 00:00:00 2001
+From 6dad71d88346b64713253e4e8f090e55f6a48a81 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 11:16:03 +0100
 Subject: [PATCH 10/14] usb: musb: mediatek: douglas starts OTG as a B-device,
@@ -6213,11 +6213,12 @@ index 2f26c2461..e92d291ac 100644
 2.56.1
 
 
-From 2544b5920c0156b923cfa3a1a72517ab6bc1ca9d Mon Sep 17 00:00:00 2001
+From 26b58f0f998f4db32cd1fe1c02a6ea84a11c57d0 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 13:04:07 +0100
 Subject: [PATCH 11/14] douglas: USB role switch reads "device" while OTG is
  undecided; BT/WMT bring-up prints to pr_debug
+
 ---
  .../conn_soc/common/linux/pub/stp_chrdev_bt.c    | 16 ++++++++--------
  drivers/usb/musb/mediatek.c                      |  7 +++++++
@@ -6315,7 +6316,7 @@ index e92d291ac..f60ce8078 100644
 2.56.1
 
 
-From 37ea2c74c626c973a0206b51605d52e549603457 Mon Sep 17 00:00:00 2001
+From 69c4e522391b92ba78ad6460d8bcff18da506b7f Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 15:20:50 +0100
 Subject: [PATCH 12/14] usb: musb: mediatek: register the role switch on the
@@ -6351,7 +6352,7 @@ index f60ce8078..12588f961 100644
 2.56.1
 
 
-From 47cf69427521db412b857f3aba10ccb131b66aa5 Mon Sep 17 00:00:00 2001
+From d190fe3338b1f2e09d5391a3c834bbfcc0d1b0b6 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 19:18:33 +0100
 Subject: [PATCH 13/14] usb: musb: mediatek: fix NULL deref registering the
@@ -6402,7 +6403,7 @@ index 12588f961..65ef8b5fd 100644
 2.56.1
 
 
-From a441287282cba4fcc8d4043ffb890c7bcb33d91b Mon Sep 17 00:00:00 2001
+From cd89ea0ec42847956f6eb2dfd53a46e292f67700 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 21:41:35 +0100
 Subject: [PATCH 14/14] arm64: douglas: do not forward pmos_*_uuid from the LK
