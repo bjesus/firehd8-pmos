@@ -93,7 +93,7 @@ git clone -b amazon-douglas https://github.com/bjesus/pmaports
 pmbootstrap config aports "$PWD/pmaports"
 pmbootstrap config mirrors.pmaports_custom https://bjesus.github.io/pmos-packages/amazon-douglas/
 pmbootstrap init          # device: amazon-douglas
-pmbootstrap install --password douglas
+pmbootstrap install --no-recommends --password douglas
 pmbootstrap export        # boot.img and amazon-douglas.img, flash as above
 ```
 

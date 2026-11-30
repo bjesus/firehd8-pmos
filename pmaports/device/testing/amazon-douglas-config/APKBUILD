@@ -2,18 +2,43 @@
 pkgname=amazon-douglas-config
 pkgdesc="Amazon Fire HD 8 (2017) configuration: Wi-Fi/BT bring-up, sleep hook, sensors, defaults"
 pkgver=1
-pkgrel=6
+pkgrel=7
 url="https://github.com/bjesus/firehd8-pmos"
 license="MIT"
 arch="noarch"
 options="!check"
+# postmarketOS's Phosh "recommended" extras are skipped (pmbootstrap install --no-recommends):
+# a 1.4 GB tablet without a modem or camera gets this curated set instead.
 depends="
 	bluez
 	iio-sensor-proxy
 	iw
 	networkmanager-wifi
 	python3
+	firefox-esr
+	mobile-config-firefox
+	gnome-console
+	nautilus
+	loupe
+	papers
+	showtime
+	decibels
+	gnome-calculator
+	gnome-clocks
+	gnome-text-editor
+	gnome-weather
+	gst-plugins-good
+	gst-plugins-bad
+	gst-libav
+	font-droid
+	font-droid-nonlatin
+	font-twemoji
+	phosh-mobile-settings
+	ttyescape
 "
+# satisfy postmarketos-base-ui-gnome's gnome-app-provider without installing GNOME Software
+provides="gnome-app-provider"
+provider_priority=200
 source="
 	wmt-launcher.py
 	douglas-wifi-on.sh
@@ -56,6 +81,9 @@ package() {
 	mkdir -p "$pkgdir"/etc/systemd/system
 	ln -s /dev/null "$pkgdir"/etc/systemd/system/fwupd.service
 	ln -s /dev/null "$pkgdir"/etc/systemd/system/ModemManager.service
+	# hard dependency of postmarketos-ui-phosh, useless without a modem
+	mkdir -p "$pkgdir"/etc/systemd/user
+	ln -s /dev/null "$pkgdir"/etc/systemd/user/cellbroadcastd.service
 	# the Wi-Fi driver cannot change its MAC; ACD confuses it
 	# 90-: must sort after pmOS's 50-random-mac.conf, which turns randomization back on
 	install -Dm644 "$srcdir"/20-douglas-nm.conf "$pkgdir"/usr/lib/NetworkManager/conf.d/90-douglas.conf

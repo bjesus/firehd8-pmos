@@ -148,7 +148,7 @@ jobs:
       - name: Build rootfs image
         run: |
           for attempt in 1 2 3; do
-            python3 "$GITHUB_WORKSPACE/tools/pmb" --details-to-stdout install --password "${{ github.event.inputs.password || 'douglas' }}" && break
+            python3 "$GITHUB_WORKSPACE/tools/pmb" --details-to-stdout install --no-recommends --password "${{ github.event.inputs.password || 'douglas' }}" && break
             echo "install attempt $attempt failed, refreshing package index"
             python3 "$GITHUB_WORKSPACE/tools/pmb" update || true
             [ "$attempt" = 3 ] && exit 1
