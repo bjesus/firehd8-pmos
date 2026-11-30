@@ -1,0 +1,3 @@
+# a 380 MHz Mali-T720 shared with the browser: skip the shell animations
+[org.gnome.desktop.interface]
+enable-animations=false

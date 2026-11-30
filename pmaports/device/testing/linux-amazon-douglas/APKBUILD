@@ -2,7 +2,7 @@
 _flavor="amazon-douglas"
 pkgname=linux-amazon-douglas
 pkgver=6.1.178
-pkgrel=109
+pkgrel=110
 pkgdesc="Mainline-based kernel for the Amazon Fire HD 8 (2017, douglas), MT8163"
 arch="aarch64"
 _carch="arm64"
@@ -72,6 +72,6 @@ package() {
 
 sha512sums="
 e66ce1da6311f5ed0dcdc158f78fc1f1154d97339f51c7b894baee3a428393296d2b70dc1d52bd2087baf9f31140bb061d01a2990450483fd7035d52f0906c82  linux-amazon-douglas-6.1.178-douglas9.tar.gz
-9fef1b2298b44c085f09b0355d3f6de2c25facb4db95abd4650cadec38d030c06e1909104de58ee1ec23de5045b081485e35bb26f6102b8bf4e5abff1e183e59  config-amazon-douglas.aarch64
+20eeda09f8a75ec8cb06ed8d2e89d370c49fcd22969c24e2ca91ae0af788c8de9bcaea85b418dc51eba318c47beba6f58a2efad1c2fa72970a9f260ef98deb0d  config-amazon-douglas.aarch64
 69f11f157bb17f32fa649ed1a0aa0fdf30027147408335d33e4cdde898fd12825445d9d2f67b4df6b52fec2e744ce5979393f9b95de2732d8974bbe22e9c4389  mt8163-douglas-lk.dtb
 "
