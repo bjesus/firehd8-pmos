@@ -3,34 +3,37 @@
 Mainline Linux (6.1) and [postmarketOS](https://postmarketos.org) (Nura) with the Phosh
 shell on the MediaTek MT8163-based Amazon Fire HD 8, 7th generation. Everything is built
 by CI from this repository: the kernel, the device packages and the flashable images.
+AI assistance was used throughout this port, so it cannot be submitted to postmarketOS, whose contribution policy excludes AI-generated code; it is published here instead.
 
 <!-- video -->
 
-## What works
+## Support
+
+✅ works · ❓ not tested · ❌ not working
 
 | Component | Status |
 |---|---|
-| Display | 800x1280 panel, backlight control, automatic rotation |
-| GPU | Mali-T720 with the open Panfrost driver (GL ES 2.0, Phosh fully accelerated) |
-| Touchscreen | Goodix GT9271, multi-touch |
-| Buttons | Power, Volume Up, Volume Down |
-| Wi-Fi | 2.4 and 5 GHz, WPA2 |
-| Bluetooth | pairing, audio and BLE |
-| Audio | speaker, headphone jack with automatic switching, built-in microphone |
-| Battery and charging | charge level, charging at 1.5 A over USB |
-| Sensors | accelerometer (rotation), ambient light (automatic brightness) |
-| CPU frequency scaling | 600 to 1050 MHz with thermal throttling |
-| Suspend and resume | from the power menu or the power button |
-| USB | postmarketOS USB modes: networking (default), MTP, tethering, charging only |
-| Real-time clock | keeps time while powered off |
-| Hardware reset | holding Power for 8 seconds always resets the tablet |
-
-## What does not work yet
-
-- Cameras (front and rear)
-- MicroSD slot
-- Hardware video decoding
-- CPU frequencies above 1050 MHz (the vendor goes to 1.3 GHz)
+| Display | ✅ 800x1280 panel, backlight control, automatic rotation |
+| GPU | ✅ Mali-T720 with the open Panfrost driver, Phosh fully accelerated |
+| Touchscreen | ✅ Goodix GT9271, multi-touch |
+| Buttons | ✅ Power, Volume Up, Volume Down |
+| Wi-Fi | ✅ 2.4 and 5 GHz, WPA2 |
+| Bluetooth | ✅ pairing, audio, BLE |
+| Speaker and headphone jack | ✅ automatic switching |
+| Built-in microphone | ✅ |
+| Headset microphone | ❓ |
+| Battery and charging | ✅ charge level, 1.5 A charging over USB |
+| Accelerometer | ✅ rotation |
+| Ambient light sensor | ✅ automatic brightness |
+| CPU frequency scaling | ✅ 600 to 1050 MHz with thermal throttling; the vendor's 1.3 GHz step is not enabled |
+| Suspend and resume | ✅ from the power menu or the power button |
+| USB | ✅ postmarketOS USB modes: networking (default), MTP, tethering, charging only |
+| USB host (OTG) | ❓ |
+| Real-time clock | ✅ keeps time while powered off |
+| Hardware reset | ✅ holding Power for 8 seconds always resets the tablet |
+| Cameras (front and rear) | ❌ |
+| MicroSD slot | ❌ |
+| Hardware video decoding | ❌ |
 
 ## Installing
 
