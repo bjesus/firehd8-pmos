@@ -29,6 +29,7 @@ AI assistance was used throughout this port, so it cannot be submitted to postma
 | Suspend and resume | ✅ from the power menu or the power button |
 | USB | ✅ postmarketOS USB modes: networking (default), MTP, tethering, charging only |
 | USB host (OTG) | ❓ |
+| Internal storage | ✅ eMMC at HS200 (about 150 MB/s) |
 | Real-time clock | ✅ keeps time while powered off |
 | Hardware reset | ✅ holding Power for 8 seconds always resets the tablet |
 | Cameras (front and rear) | ❌ |
