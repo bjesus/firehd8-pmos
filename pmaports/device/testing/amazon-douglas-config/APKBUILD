@@ -2,7 +2,7 @@
 pkgname=amazon-douglas-config
 pkgdesc="Amazon Fire HD 8 (2017) configuration: Wi-Fi/BT bring-up, sleep hook, sensors, defaults"
 pkgver=1
-pkgrel=5
+pkgrel=6
 url="https://github.com/bjesus/firehd8-pmos"
 license="MIT"
 arch="noarch"
@@ -23,6 +23,7 @@ source="
 	douglas-sleep.sh
 	99-douglas-accel.rules
 	douglas-journald.conf
+	douglas-coredump.conf
 	20-douglas-nm.conf
 	douglas-tmpfiles.conf
 	douglas-modules.conf
@@ -51,6 +52,7 @@ package() {
 	install -Dm644 "$srcdir"/99-douglas-accel.rules "$pkgdir"/usr/lib/udev/rules.d/99-douglas-accel.rules
 	# small journal; no firmware-update daemon or modem manager on this tablet
 	install -Dm644 "$srcdir"/douglas-journald.conf "$pkgdir"/usr/lib/systemd/journald.conf.d/douglas.conf
+	install -Dm644 "$srcdir"/douglas-coredump.conf "$pkgdir"/usr/lib/systemd/coredump.conf.d/douglas.conf
 	mkdir -p "$pkgdir"/etc/systemd/system
 	ln -s /dev/null "$pkgdir"/etc/systemd/system/fwupd.service
 	ln -s /dev/null "$pkgdir"/etc/systemd/system/ModemManager.service
@@ -77,6 +79,7 @@ bf5bcec7df55c373295d68861a14d7d7902ae71779ed78ad2e6c023c1a6203cb49a9251b2d9c1ffc
 4575f7ca8aa19f6aca621cbfc6b2223586865a52a530581be6ab627ac76d0ba33cafc96637c5bc9f0ada8bbe3219465f2028590a7c6995663efd03ec3ec3052b  douglas-sleep.sh
 a5f7be2efcd75ff1b181e5e4d97f944129cc99fac999c7be39ab10a5497fb2e87b5f57600e219f739af4d95651db65b66d8422ff1bca84b9504092fe868c6e24  99-douglas-accel.rules
 72c3d835ce2bb03461273ba231206c107ab1a91edfb829539a605c6ef3a1de07b67b7a9a436abd3c75f39018ef9849e7999232a96edbcac13a5798fe386b21cd  douglas-journald.conf
+174aaa9c3a20c4b58f7ea109776c25755b15ea47df9248c0e745fb4ff80836f83b8548b6b5a51cf359168e46bacd5251abbbffb3f997fc93a740dca3a7af240a  douglas-coredump.conf
 86c46cfbb3b13c054ba10621f115643a84aaaeeb9b7f9f55bc8c0089c0361ee972fa3bd0e6d0b95dc79c9e988393f3b66081f60a6a3625e15fb95c19b78e3880  20-douglas-nm.conf
 b9e4cff5fc8dcc92487974f0ac877b725465ce0f60124d30e5cc02cf53b0b88e4f33a50505a7a0c8ba8e498373329f18b96c41fc952ea73925ebe24285e19dbc  douglas-tmpfiles.conf
 a597aea10998f1bb3d2af4c273a67c9288085eabf3e6c38081f5980bd28eaf2851a624bb29cc74249f6cc9a4f5558579fcdcccf0a405c2a5aa68fd3a541efc56  douglas-modules.conf
