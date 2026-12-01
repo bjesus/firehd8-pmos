@@ -14,7 +14,7 @@ AI assistance was used throughout this port, so it cannot be submitted to postma
 | Component | Status |
 |---|---|
 | Display | ✅ 800x1280 panel, backlight control, automatic rotation |
-| GPU | ✅ Mali-T720 with the open Panfrost driver, Phosh fully accelerated |
+| GPU | ✅ Mali-T720 at 520 MHz with the open Panfrost driver, Phosh fully accelerated |
 | Touchscreen | ✅ Goodix GT9271, multi-touch |
 | Buttons | ✅ Power, Volume Up, Volume Down |
 | Wi-Fi | ✅ 2.4 and 5 GHz, WPA2 |
@@ -25,7 +25,7 @@ AI assistance was used throughout this port, so it cannot be submitted to postma
 | Battery and charging | ✅ charge level, 1.5 A charging over USB |
 | Accelerometer | ✅ rotation |
 | Ambient light sensor | ✅ automatic brightness |
-| CPU frequency scaling | ✅ 600 to 1050 MHz with thermal throttling; the vendor's 1.3 GHz step is not enabled |
+| CPU frequency scaling | ✅ 600 to 1300 MHz, the full vendor table, with thermal throttling |
 | Suspend and resume | ✅ from the power menu or the power button |
 | USB | ✅ postmarketOS USB modes: networking (default), MTP, tethering, charging only |
 | USB host (OTG) | ❓ |

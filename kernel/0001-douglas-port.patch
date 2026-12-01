@@ -1,7 +1,7 @@
 From 7bcc702a7f517a16416da331eacb9761acd89f8a Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sat, 21 Nov 2026 22:18:42 +0100
-Subject: [PATCH 01/15] arm64: mt8163-douglas: mainline port of the Amazon Fire
+Subject: [PATCH 01/17] arm64: mt8163-douglas: mainline port of the Amazon Fire
  HD 8 (2017)
 
 Built-in device tree for douglas (LK's FDT is unusable), NT35521 DSI panel,
@@ -3285,7 +3285,7 @@ index 000000000..977ccb45d
 From 6d07ea43cd6a4e95039e6adf7c6cec4d94ec9e66 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sat, 21 Nov 2026 23:58:04 +0100
-Subject: [PATCH 02/15] mt8163-douglas: suspend fixes, thermal calibration,
+Subject: [PATCH 02/17] mt8163-douglas: suspend fixes, thermal calibration,
  watchdog bark, boot-stall fix
 
 - scpsys: keep the display power domain always on; the DSI controller runs on
@@ -3342,7 +3342,7 @@ index 250ce2dcd..417d8e192 100644
 From 5e34f1dc373764d9d8fcaa4cf8722daf706730a2 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sun, 22 Nov 2026 00:26:55 +0100
-Subject: [PATCH 03/15] mt8163-connectivity: register the BlueZ HCI bridge only
+Subject: [PATCH 03/17] mt8163-connectivity: register the BlueZ HCI bridge only
  once STP is ready
 
 hci_register_dev() queues the core's setup power-on immediately; on MT8163
@@ -3460,7 +3460,7 @@ index 36d6a13eb..ab3d69021 100644
 From 865cb6b83f81a971e26eb4799ae582687bff156e Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sun, 22 Nov 2026 00:30:50 +0100
-Subject: [PATCH 04/15] drm/mediatek: douglas: keep DSI powered across the
+Subject: [PATCH 04/17] drm/mediatek: douglas: keep DSI powered across the
  CRTC's final vblank wait
 
 The bridge's post_disable gated the DSI clocks before mtk_drm_crtc_atomic_disable
@@ -3530,7 +3530,7 @@ index 6c4fe4ac8..e052dea64 100644
 From cd8e655438e854243a23e659bf646d12e4284c83 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Sun, 22 Nov 2026 12:47:56 +0100
-Subject: [PATCH 05/15] arm64: dts: mt8163-douglas: enable the PMIC long-press
+Subject: [PATCH 05/17] arm64: dts: mt8163-douglas: enable the PMIC long-press
  hardware reset
 
 An 8 s Power hold resets the board through the MT6323 regardless of the
@@ -3563,7 +3563,7 @@ index 4cd041f55..08d6b0184 100644
 From 38e643ee017bf813b14df77d2e1fabda08731658 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Wed, 25 Nov 2026 23:28:54 +0100
-Subject: [PATCH 06/15] arm64: douglas: take the initrd location from the
+Subject: [PATCH 06/17] arm64: douglas: take the initrd location from the
  LK-provided FDT
 
 The kernel boots from its built-in DTB and ignores the vendor tree LK
@@ -3654,7 +3654,7 @@ index a690aef3c..c77479cee 100644
 From 529f6da12c88dc02b5d78b8e4b169852f7f4fbbc Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Wed, 25 Nov 2026 23:42:20 +0100
-Subject: [PATCH 07/15] douglas: bring the board drivers in-tree; sensors in
+Subject: [PATCH 07/17] douglas: bring the board drivers in-tree; sensors in
  the device tree
 
 drivers/misc/douglas: Volume Up key (MT8163 KPD poll) and the MT6323
@@ -5262,7 +5262,7 @@ index 000000000..3e361f723
 From 71ec99b6974531e59339e122f7cd58c2d7ce7619 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 09:33:45 +0100
-Subject: [PATCH 08/15] douglas: quiet boot, pass pmos_* tokens from the LK
+Subject: [PATCH 08/17] douglas: quiet boot, pass pmos_* tokens from the LK
  command line
 
 The device-tree bootargs drop the debugging flood (ignore_loglevel,
@@ -5359,7 +5359,7 @@ index c77479cee..255b46365 100644
 From 4fc6432372bf498c3435f808feb380103496acfb Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 11:03:27 +0100
-Subject: [PATCH 09/15] mt8163-connectivity: demote the ECHO_* bring-up prints
+Subject: [PATCH 09/17] mt8163-connectivity: demote the ECHO_* bring-up prints
  to pr_debug
 
 They were pr_err for the port bring-up; on a running system the WLAN HIF
@@ -6180,7 +6180,7 @@ index b96dd0120..f3d90f68d 100644
 From 6dad71d88346b64713253e4e8f090e55f6a48a81 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 11:16:03 +0100
-Subject: [PATCH 10/15] usb: musb: mediatek: douglas starts OTG as a B-device,
+Subject: [PATCH 10/17] usb: musb: mediatek: douglas starts OTG as a B-device,
  role "device"
 
 No ID pin on the tablet, so the role switch sat at "none" forever and
@@ -6216,7 +6216,7 @@ index 2f26c2461..e92d291ac 100644
 From 26b58f0f998f4db32cd1fe1c02a6ea84a11c57d0 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 13:04:07 +0100
-Subject: [PATCH 11/15] douglas: USB role switch reads "device" while OTG is
+Subject: [PATCH 11/17] douglas: USB role switch reads "device" while OTG is
  undecided; BT/WMT bring-up prints to pr_debug
 
 ---
@@ -6319,7 +6319,7 @@ index e92d291ac..f60ce8078 100644
 From 69c4e522391b92ba78ad6460d8bcff18da506b7f Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 15:20:50 +0100
-Subject: [PATCH 12/15] usb: musb: mediatek: register the role switch on the
+Subject: [PATCH 12/17] usb: musb: mediatek: register the role switch on the
  controller device
 
 postmarketOS usb-signaller finds the UDC as <role-switch>/device/udc/; on
@@ -6355,7 +6355,7 @@ index f60ce8078..12588f961 100644
 From d190fe3338b1f2e09d5391a3c834bbfcc0d1b0b6 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 19:18:33 +0100
-Subject: [PATCH 13/15] usb: musb: mediatek: fix NULL deref registering the
+Subject: [PATCH 13/17] usb: musb: mediatek: fix NULL deref registering the
  role switch on the controller
 
 glue->musb_pdev is assigned after platform_device_register_full() returns,
@@ -6406,7 +6406,7 @@ index 12588f961..65ef8b5fd 100644
 From cd89ea0ec42847956f6eb2dfd53a46e292f67700 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <linux@yoavmoshe.com>
 Date: Thu, 26 Nov 2026 21:41:35 +0100
-Subject: [PATCH 14/15] arm64: douglas: do not forward pmos_*_uuid from the LK
+Subject: [PATCH 14/17] arm64: douglas: do not forward pmos_*_uuid from the LK
  command line
 
 A boot.img from one pmbootstrap build must boot a rootfs from another;
@@ -6442,7 +6442,7 @@ index 255b46365..be714196d 100644
 From 6354d2e9e4a22e9336641905a1d76093c8ae3024 Mon Sep 17 00:00:00 2001
 From: Yo'av Moshe <github@yoavmoshe.com>
 Date: Mon, 30 Nov 2026 20:28:50 +0100
-Subject: [PATCH 15/15] arm64: dts: mt8163-douglas: eMMC at HS200 like the
+Subject: [PATCH 15/17] arm64: dts: mt8163-douglas: eMMC at HS200 like the
  vendor firmware
 
 The node capped the card at 26 MHz legacy timing (22 MB/s). The MSDC0 source
@@ -6468,6 +6468,101 @@ index 49be06023..868156bfb 100644
  			non-removable;
  			no-sd;
  			no-sdio;
+-- 
+2.56.1
+
+
+From 2115d39a82a3062438850c2421c370f5ef321e06 Mon Sep 17 00:00:00 2001
+From: Yo'av Moshe <github@yoavmoshe.com>
+Date: Tue, 1 Dec 2026 00:45:41 +0100
+Subject: [PATCH 16/17] arm64: dts: mt8163-douglas: run the Mali-T720 at 520
+ MHz like the vendor firmware
+
+The vendor mt_gpufreq table for this unit (efuse speed bond 0, DT
+clock-frequency 520 MHz) is 520/416/299 MHz, all at the 1.15 V VCORE that
+LK already programs. MMPLL only feeds MFG_SEL on this board and LK leaves
+it at 380 MHz; ask for 520 MHz through assigned-clocks on the GPU node.
+---
+ arch/arm64/boot/dts/mediatek/mt8163-douglas.dts | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/mediatek/mt8163-douglas.dts b/arch/arm64/boot/dts/mediatek/mt8163-douglas.dts
+index 868156bfb..589738ea3 100644
+--- a/arch/arm64/boot/dts/mediatek/mt8163-douglas.dts
++++ b/arch/arm64/boot/dts/mediatek/mt8163-douglas.dts
+@@ -935,6 +935,15 @@ gpu@13040000 {
+ 				     <GIC_SPI 225 IRQ_TYPE_LEVEL_LOW>;
+ 			interrupt-names = "job", "mmu", "gpu";
+ 			clocks = <&topckgen CLK_TOP_MFG_SEL>;
++			/*
++			 * The vendor GPU DVFS table for this unit (speed bond 0,
++			 * DT clock-frequency 520 MHz) is 520/416/299 MHz, all at
++			 * the same 1.15 V VCORE that LK programs, so 520 MHz costs
++			 * no voltage change. MFG_SEL takes MMPLL, which has no
++			 * other consumer here; LK leaves it at 380 MHz.
++			 */
++			assigned-clocks = <&apmixedsys CLK_APMIXED_MMPLL>;
++			assigned-clock-rates = <520000000>;
+ 			mali-supply = <&mt6323_vsys_reg>;
+ 			power-domains = <&scpsys MT8163_POWER_DOMAIN_MFG>;
+ 		};
+-- 
+2.56.1
+
+
+From 4311d528f930c237c63d802997cf50e8b143ff7e Mon Sep 17 00:00:00 2001
+From: Yo'av Moshe <github@yoavmoshe.com>
+Date: Tue, 1 Dec 2026 00:46:24 +0100
+Subject: [PATCH 17/17] arm64: dts: mt8163-douglas: add the 1133/1216/1300 MHz
+ operating points
+
+From Amazon's mt_cpufreq.c for this device (CPU level 1, the 1.3 GHz bin
+this unit's efuse selects): 1133 MHz at 1.20 V, 1216 MHz at 1.25 V and
+1300 MHz at 1.30 V on the external SY8827N buck. Raise the regulator
+ceiling accordingly. Thermal throttling (passive trips at 75 and 85 C)
+is already in place.
+---
+ .../boot/dts/mediatek/mt8163-douglas.dts      | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/mediatek/mt8163-douglas.dts b/arch/arm64/boot/dts/mediatek/mt8163-douglas.dts
+index 589738ea3..670eece61 100644
+--- a/arch/arm64/boot/dts/mediatek/mt8163-douglas.dts
++++ b/arch/arm64/boot/dts/mediatek/mt8163-douglas.dts
+@@ -128,6 +128,24 @@ opp-1050000000 {
+ 			opp-hz = /bits/ 64 <1050000000>;
+ 			opp-microvolt = <1150000>;
+ 		};
++		/*
++		 * The vendor mt_cpufreq table above 1.15 V (CPU level 1, the
++		 * 1.3 GHz bin this unit's efuse selects). The external SY8827N
++		 * supplies the cores; the PMIC's own always-on VPROC stays at
++		 * 1.15 V exactly as under the vendor firmware.
++		 */
++		opp-1133000000 {
++			opp-hz = /bits/ 64 <1133000000>;
++			opp-microvolt = <1200000>;
++		};
++		opp-1216000000 {
++			opp-hz = /bits/ 64 <1216000000>;
++			opp-microvolt = <1250000>;
++		};
++		opp-1300000000 {
++			opp-hz = /bits/ 64 <1300000000>;
++			opp-microvolt = <1300000>;
++		};
+ 	};
+ 
+ 	thermal-zones {
+@@ -766,7 +784,7 @@ vproc_reg: regulator@60 {
+ 				reg = <0x60>;
+ 				regulator-name = "ext_vproc";
+ 				regulator-min-microvolt = <950000>;
+-				regulator-max-microvolt = <1150000>;
++				regulator-max-microvolt = <1300000>;
+ 				regulator-enable-ramp-delay = <400>;
+ 				regulator-ramp-delay = <10417>;
+ 				fcs,suspend-voltage-selector = <1>;
 -- 
 2.56.1
 
